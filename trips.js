@@ -41,10 +41,10 @@ function agenda(){
 function locate(i){
  if(page!==2){
   const filters=Array.from(main.querySelectorAll('#query,select')).map(el=>[el.id,el.value])
-  returnView={page,filters,mode,collection,mapMode,y:scrollY}
+  returnView={page,filters,mode,collection,mapMode,y:pageScroller().scrollTop}
  }
  dialog.close()
- page=2;focusPlace=i;mapMode=false;render();scrollTo(0,0)
+ page=2;focusPlace=i;mapMode=false;render();pageScroller().scrollTo(0,0)
 }
 function backToList(){
  const prev=returnView
@@ -55,7 +55,7 @@ function backToList(){
   for(const [key,value] of prev.filters)$('#'+key).value=value
   search()
  }
- scrollTo(0,prev.y)
+ pageScroller().scrollTo(0,prev.y)
  document.querySelector('[data-place="'+originId+'"]')?.focus({preventScroll:true})
 }
 function mapPanel(p){

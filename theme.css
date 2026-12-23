@@ -135,3 +135,14 @@ dialog:has(.feed){overflow:hidden;padding-block:calc(72px + env(safe-area-inset-
 .extra form input{min-width:0;font-size:16px;scroll-margin-block:80px 84px}
 .extra form button{justify-self:start;min-height:44px;padding-inline:20px}
 .feed .scene img{top:0;height:calc(100% - 16px)}
+
+/* Scroll the content independently of Safari's collapsing toolbars. */
+@media(max-width:1049px){
+ html,body{overflow:hidden;height:100%}
+ body{position:relative;height:100dvh}
+ main:not([data-page="2"]){
+  height:100%;overflow:auto;overscroll-behavior-y:contain;
+  scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))
+ }
+ body>nav{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom))}
+}

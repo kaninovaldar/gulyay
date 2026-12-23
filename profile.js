@@ -31,7 +31,7 @@ function selectShelf(index){
  $('.counters [aria-pressed=true]').focus({preventScroll:true})
 }
 function openCollection(index){
- page=3;collection=index;mapMode=false;render();scrollTo(0,0)
+ page=3;collection=index;mapMode=false;render();pageScroller().scrollTo(0,0)
 }
 function collectionForm(){
  return '<form class="newAlbum" onsubmit="createCollection(event)"><input aria-label="Название коллекции" required  maxlength="35" placeholder="Название коллекции" name="titleText"><button class="on">Создать</button></form>'

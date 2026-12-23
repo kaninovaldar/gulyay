@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog')
+const pageScroller=()=>matchMedia('(max-width:1049px)').matches?main:document.scrollingElement
 const tabs=['Главная','Поиск','Карта','Избранное','Профиль']
 const icons=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22','M2 5L9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22','M5 3H19V22L12 17 5 22Z','M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M3 21Q4 14 12 14T21 21']
 const groups=['Сейчас в тренде','Для свиданий','На выходных','Где поесть']
@@ -36,7 +37,7 @@ function quickSave(el,i){
   ;(document.querySelector('[data-place="'+id+'"]')||main).focus({preventScroll:true})
  }
 }
-function go(n){returnView=null;page=n;mapMode=false;collection=-1;focusPlace=null;mode=0;render();scrollTo(0,0);main.focus({preventScroll:true})}
+function go(n){returnView=null;page=n;mapMode=false;collection=-1;focusPlace=null;mode=0;render();pageScroller().scrollTo(0,0);main.focus({preventScroll:true})}
 function pickGroup(i){
  group=i;render();$('.tabs .on').focus({preventScroll:true})
 }
