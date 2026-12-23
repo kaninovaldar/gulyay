@@ -1,0 +1,65 @@
+main[data-page="2"]{position:relative;max-width:none;padding:0;height:100dvh;overflow:hidden;--lift:0 2px 6px #23263a12,0 6px 21px #23263a21;--floor:calc(87px + max(0px,env(safe-area-inset-bottom) - 12px))}
+main[data-page="2"] #map{height:100%;margin:0;border-radius:0;background:#e6e9e9;isolation:isolate}
+main[data-page="2"] .leaflet-tile-pane{filter:saturate(.67) brightness(1.025)}
+main[data-page="2"] .leaflet-bottom{bottom:calc(var(--floor) + 71px)}
+main:has(.sheet.detail) .leaflet-bottom{bottom:auto;top:118px}
+main[data-page="2"] .leaflet-control-attribution{font-size:10px;border-radius:5px}
+.finder,.mapTools,.sheet{position:absolute;z-index:3}
+.finder{top:max(14px,env(safe-area-inset-top));left:12px;right:12px;pointer-events:none}
+.finder>*{pointer-events:auto}
+.mapSearch,.chips button,.sheet,.mapTools button{box-shadow:var(--lift);background:#fff}
+.mapSearch{display:flex;align-items:center;padding:0 14px;gap:8px;border-radius:19px;height:54px}
+.mapSearch>svg{color:#767682;flex-shrink:0}
+.mapSearch button{padding:0 6px}
+.mapSearch input{border:none;background:none;min-width:0;padding:8px 2px;font-weight:500}
+.mapSearch:focus-within{outline:2px solid #6338ed}
+.mapSearch input:focus-visible{outline:0;box-shadow:none}
+.chips{display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding:9px 12px 18px;margin:0 -12px}
+.chips button{white-space:nowrap;min-height:38px;font-size:14px;font-weight:600;padding:8px 15px}
+.chips [aria-pressed=true]{background:var(--ink);color:white}
+.mapTools{right:12px;top:36%;display:grid;gap:2px}
+.mapTools button,.dismiss{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:16px}
+.mapTools button:first-child{border-radius:16px 16px 6px 6px}
+.mapTools button:nth-child(2){border-radius:6px 6px 16px 16px}
+.mapTools button:last-child{margin-top:10px}
+.placePin{border:3px solid white;border-radius:50%;box-shadow:0 2px 7px #17162866;background:#7147ff;color:transparent}
+.placePin img{border-radius:50%}
+.placePin.selected{border-color:var(--violet);outline:4px solid white;box-shadow:0 0 0 13px #512bd633}
+.placePin.selected img{transform:scale(1.03)}
+.sheet{background:white;border-radius:22px;bottom:var(--floor);left:9px;right:9px;overflow:auto;max-height:min(52dvh,calc(100dvh - 220px));overscroll-behavior:contain}
+.handle,.pinRow,.pinInfo,.directions,.directions>*{display:flex;align-items:center;gap:10px}
+.handle{width:100%;position:sticky;top:0;padding:21px 17px 13px;touch-action:none;font-size:17px;letter-spacing:-.03em}
+.handle:before{content:'';position:absolute;top:7px;left:calc(50% - 19px);width:38px;height:4px;border-radius:8px;background:#d9d9e2}
+.handle span{font-size:13px;font-weight:bold;background:var(--soft);color:var(--violet);border-radius:10px;padding:3px 8px}
+.handle svg:last-child{margin-left:auto;transform:rotate(-90deg)}
+.handle[aria-expanded=true] svg:last-child{transform:rotate(90deg)}
+#pinList{padding:0 14px 14px}
+.pinRow,.pinInfo{width:100%;text-align:left;padding:9px 2px;line-height:1.16;border-radius:12px}
+.pinRow img,.pinInfo img{flex:none;width:56px;height:56px;border-radius:14px}
+.pinRow svg{margin-left:auto;color:#92929d;flex:none}
+.pinRow small,.pinInfo small,.sheet.detail small{margin:4px 0;color:#60606e;font-size:13px}
+.sheet.detail{padding:15px}
+.pinInfo{padding:0 42px 0 0;font-size:21px;letter-spacing:-.04em}
+.pinInfo small{letter-spacing:0;color:var(--violet)}
+.sheet.detail p{font-size:14px;margin:12px 0 0}
+.dismiss{position:absolute;right:10px;top:12px;background:#f5f5f8;border-radius:50%}
+.directions{gap:7px;margin-top:12px}
+.directions>*{flex:1;justify-content:center;min-height:46px;padding:8px 6px;font-size:14px;letter-spacing:-.02em;font-weight:650;border-radius:15px;text-decoration:none}
+.directions a{background:var(--violet);color:white;gap:5px}
+.directions button{background:var(--soft);color:#4b26be}
+.directions button:last-child{flex:none;width:44px;fill:none;background:#f4f4f7;color:var(--ink)}
+.directions [aria-pressed=true] svg{fill:var(--violet);color:var(--violet)}
+@media(min-width:800px){
+ .finder,.sheet{left:20px;right:auto;width:370px}
+ .sheet{bottom:auto;top:129px;max-height:calc(100dvh - 230px)}
+ .handle{padding:16px}
+ .handle:before{display:none}
+ .mapTools{right:24px}
+ main[data-page="2"] .leaflet-bottom{bottom:0;top:auto}
+}
+@media(max-height:650px){.mapTools{top:128px}.sheet.detail{max-height:43dvh}.mapTools button:last-child{margin:0}}
+@media(max-width:355px){.directions{flex-wrap:wrap}.directions a svg{display:none}.directions>*{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.pinInfo,#pinList{animation:enter .18s ease-out}}
+#map .placePin img{width:100%;height:100%;object-fit:cover}
+#map .pinCluster{display:grid;place-items:center;background:#5934df;border:3px solid white;color:white;font:700 16px system-ui;border-radius:50%;box-shadow:0 2px 6px #0003,0 0 0 5px #6338ed22}
+#map .placePin:focus-visible,#map .pinCluster:focus-visible{outline:3px solid #13131b}
