@@ -112,7 +112,10 @@ function favorite(i){
  if(panel&&!panel.hidden)detailsFor(i)
 }
 function expand(el,i){
- const box=$('#extra'+i);box.hidden=!box.hidden;el.setAttribute('aria-expanded',!box.hidden);el.textContent=box.hidden?'Подробнее':'Свернуть';if(!box.hidden)detailsFor(i)
+ const box=$('#extra'+i);box.hidden=!box.hidden;el.setAttribute('aria-expanded',!box.hidden);el.textContent=box.hidden?'Подробнее':'Свернуть';if(!box.hidden){
+  detailsFor(i)
+  box.querySelector('p').scrollIntoView({block:'nearest'})
+ }else $('.feed').scrollTop=$('#slide'+i).offsetTop
 }
 const route=p=>'https://yandex.ru/maps/?rtext=~'+p.point.join(',')+'&rtt=mt'
 async function sharePlace(i){
@@ -123,7 +126,7 @@ function detailsFor(i){
  const draft=$('#extra'+i+' input')?.value||''
  const p=places[i]
  const link=(url,title)=>'<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>'
- $('#extra'+i).innerHTML=`<p>${p.address} · ${p.hours}</p><p>#${p.tags.replaceAll(" "," #")}</p><div class="row">${link(route(p),'Маршрут')}${i===0?link('https://voshodrest.ru/','Бронь · ресторан «Восход»'):''}${p.tickets?link(p.tickets,p.paid+' · билеты'):''}${schedules[i]?link(schedules[i],'Режим работы'):''}${link(p.source,p.food?'Сайт заведения':'О месте')}${p.food?'':link(p.credit,'Автор фото и лицензия')}${btn(state.visited.includes(i)?'✓ Был здесь':'Отметить посещение','toggle(state.visited,'+i+');save();detailsFor('+i+')')}</div><h3>Коллекции</h3>${state.collections.map((c,k)=>btn((c.ids.includes(i)?'✓ ':'')+c.title,'addTo('+i+','+k+')')).join('')||'Создайте коллекцию в избранном.'}<h3>Комментарии на устройстве</h3>${(state.notes[i]||[]).map(t=>'<p>'+esc(t)+'</p>').join('')}<form onsubmit="comment(event,${i})"><input name="note" value="${esc(draft)}" aria-label="Комментарий" placeholder="Ваш комментарий" maxlength="400" style="color:black" required><button>Добавить</button></form>`
+ $('#extra'+i).innerHTML=`<p>${p.address} · ${p.hours}</p><p>#${p.tags.replaceAll(" "," #")}</p><div class="row">${link(route(p),'Маршрут')}${i===0?link('https://voshodrest.ru/','Бронь · ресторан «Восход»'):''}${p.tickets?link(p.tickets,p.paid+' · билеты'):''}${schedules[i]?link(schedules[i],'Режим работы'):''}${link(p.source,p.food?'Сайт заведения':'О месте')}${p.food?'':link(p.credit,'Автор фото и лицензия')}${btn(state.visited.includes(i)?'✓ Был здесь':'Отметить посещение','toggle(state.visited,'+i+');save();detailsFor('+i+')')}</div><h3>Коллекции</h3>${state.collections.map((c,k)=>btn((c.ids.includes(i)?'✓ ':'')+c.title,'addTo('+i+','+k+')')).join('')||'Создайте коллекцию в избранном.'}<h3>Комментарии на устройстве</h3>${(state.notes[i]||[]).map(t=>'<p>'+esc(t)+'</p>').join('')}<form onsubmit="comment(event,${i})"><input name="note" autocomplete="off" value="${esc(draft)}" aria-label="Комментарий" placeholder="Ваш комментарий" maxlength="400" style="color:black" required><button>Добавить</button></form>`
 }
 function comment(e,i){
  e.preventDefault()
@@ -132,13 +135,15 @@ function comment(e,i){
  if(!note){fieldError(input,'Введите комментарий.');return}
  const notes=state.notes[i]??=[]
  if(notes.at(-1)===note){fieldError(input,'Этот комментарий уже добавлен.');return}
- input.value='';notes.push(note);save();detailsFor(i);$('#extra'+i).scrollTop=99999
+ input.value='';notes.push(note);save();detailsFor(i);$('#extra'+i+' input').scrollIntoView({block:'nearest'})
 }
 function addTo(i,k){toggle(state.collections[k].ids,i);if(!state.saved.includes(i))state.saved.push(i);save();$('#save'+i).textContent=saveLabel(i);detailsFor(i)}
 function stepFeed(direction){
  const feed=$('.feed')
- const index=Math.round(feed.scrollTop/feed.clientHeight)
- feed.scrollTop=((index+direction+items.length)%items.length)*feed.clientHeight
+ const slides=Array.from(feed.children)
+ const middle=feed.scrollTop+feed.clientHeight/2
+ const index=slides.findIndex(slide=>slide.offsetTop+slide.offsetHeight>middle)
+ feed.scrollTop=slides[(index+direction+slides.length)%slides.length].offsetTop
 }
 dialog.onkeydown=e=>{
  if(!['ArrowDown','ArrowUp'].includes(e.key)||e.target.closest('.extra'))return
